@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "brandKicker": "Seoul Comfort Dining",
+    "home": "Home",
+    "menu": "Menu",
+    "reservation": "Reservation",
+    "occasions": "Gatherings",
+    "nearby": "Hongdae Picks",
+    "directions": "Directions",
+    "story": "Story & FAQ"
+  },
+  "booking": {
+    "title": "Book your table",
+    "date": "Date",
+    "time": "Time",
+    "partySize": "Party size",
+    "name": "Name",
+    "email": "Email",
+    "countryCode": "Intl. code",
+    "phone": "Phone",
+    "occasion": "Occasion",
+    "notes": "Special requests",
+    "submit": "Continue to deposit",
+    "availability": "Check availability",
+    "deposit": "Deposit applies toward your bill.",
+    "success": "Reservation confirmed",
+    "back": "Back to reservations",
+    "selectSlotPlaceholder": "Select an available time",
+    "loadingSlots": "Loading available times...",
+    "seatsLeft": "{count} seats left",
+    "needSlot": "Please choose a date, party size, and available time slot first.",
+    "noSlots": "No slots available for this selection.",
+    "checkFirst": "Choose a date and party size to check available times.",
+    "availabilityError": "Unable to load available times. Please try again.",
+    "unableToCreate": "Unable to create reservation.",
+    "notesPlaceholder": "Dessert timing, quieter table, luggage support, celebration setup...",
+    "flowLabel": "Booking flow",
+    "flowTitle": "Designed for travelers without Korean phone numbers.",
+    "flowChoose": "Choose a date, party size, and live timeslot.",
+    "flowDeposit": "Pay a deposit of {amount} to reduce no-shows on popular evenings.",
+    "flowEmail": "Receive a confirmation email in your selected language."
+  },
+  "admin": {
+    "login": "Admin access",
+    "password": "Dashboard password",
+    "submit": "Open dashboard",
+    "logout": "Log out"
+  }
+}

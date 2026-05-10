@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "brandKicker": "서울 컴포트 다이닝",
+    "home": "홈",
+    "menu": "메뉴",
+    "reservation": "예약",
+    "occasions": "모임",
+    "nearby": "홍대 코스",
+    "directions": "오시는 길",
+    "story": "브랜드 스토리"
+  },
+  "booking": {
+    "title": "테이블 예약",
+    "date": "날짜",
+    "time": "시간",
+    "partySize": "인원",
+    "name": "이름",
+    "email": "이메일",
+    "countryCode": "국가 코드",
+    "phone": "전화번호",
+    "occasion": "방문 목적",
+    "notes": "요청 사항",
+    "submit": "보증금 결제로 이동",
+    "availability": "가능 시간 조회",
+    "deposit": "보증금은 결제 시 식사 금액에 반영됩니다.",
+    "success": "예약이 확정되었습니다",
+    "back": "예약 페이지로 돌아가기",
+    "selectSlotPlaceholder": "예약 가능한 시간을 선택해 주세요",
+    "loadingSlots": "가능 시간을 불러오는 중...",
+    "seatsLeft": "잔여 {count}석",
+    "needSlot": "날짜와 인원을 선택한 뒤 가능한 시간을 조회해 주세요.",
+    "noSlots": "선택한 조건으로 예약 가능한 시간이 없습니다.",
+    "checkFirst": "날짜와 인원을 선택한 뒤 가능한 시간을 조회해 주세요.",
+    "availabilityError": "가능 시간을 불러오지 못했습니다. 다시 시도해 주세요.",
+    "unableToCreate": "예약을 생성하지 못했습니다. 다시 시도해 주세요.",
+    "notesPlaceholder": "디저트 타이밍, 조용한 좌석, 짐 보관, 축하 세팅 등",
+    "flowLabel": "예약 흐름",
+    "flowTitle": "한국 전화번호가 없는 여행자도 쉽게 예약할 수 있습니다.",
+    "flowChoose": "날짜, 인원, 실시간 가능 시간을 선택합니다.",
+    "flowDeposit": "{amount} 보증금으로 인기 시간대 좌석을 확보합니다.",
+    "flowEmail": "선택한 언어로 예약 확인 이메일을 받습니다."
+  },
+  "admin": {
+    "login": "관리자 로그인",
+    "password": "대시보드 비밀번호",
+    "submit": "대시보드 열기",
+    "logout": "로그아웃"
+  }
+}

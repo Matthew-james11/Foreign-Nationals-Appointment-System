@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "brandKicker": "首尔治愈系餐桌",
+    "home": "首页",
+    "menu": "菜单",
+    "reservation": "预约",
+    "occasions": "聚会场景",
+    "nearby": "弘大周边游",
+    "directions": "路线导航",
+    "story": "品牌故事与 FAQ"
+  },
+  "booking": {
+    "title": "预约餐位",
+    "date": "日期",
+    "time": "时间",
+    "partySize": "人数",
+    "name": "姓名",
+    "email": "邮箱",
+    "countryCode": "国际区号",
+    "phone": "手机号",
+    "occasion": "到店场景",
+    "notes": "特殊需求",
+    "submit": "前往支付订金",
+    "availability": "查询可订时段",
+    "deposit": "订金可在到店结账时抵扣。",
+    "success": "预约已确认",
+    "back": "返回预约页",
+    "selectSlotPlaceholder": "请选择可订时段",
+    "loadingSlots": "正在加载可订时段...",
+    "seatsLeft": "剩余 {count} 个座位",
+    "needSlot": "请先选择日期、人数并查询可订时段。",
+    "noSlots": "当前选择暂无可订时段。",
+    "checkFirst": "请选择日期和人数后，再查询可订时段。",
+    "availabilityError": "暂时无法读取可订时段，请稍后再试。",
+    "unableToCreate": "暂时无法创建预约，请稍后再试。",
+    "notesPlaceholder": "例如甜品时间、安静座位、行李协助、庆祝布置等",
+    "flowLabel": "预约流程",
+    "flowTitle": "无需韩国手机号，游客也能轻松预约。",
+    "flowChoose": "选择日期、人数，并查询实时可订时段。",
+    "flowDeposit": "支付 {amount} 订金，锁定热门时段座位。",
+    "flowEmail": "系统会按当前语言发送预约确认邮件。"
+  },
+  "admin": {
+    "login": "后台登录",
+    "password": "后台密码",
+    "submit": "进入后台",
+    "logout": "退出登录"
+  }
+}

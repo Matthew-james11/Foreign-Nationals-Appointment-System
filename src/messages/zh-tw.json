@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "brandKicker": "首爾療癒系餐桌",
+    "home": "首頁",
+    "menu": "菜單",
+    "reservation": "預約",
+    "occasions": "聚會場景",
+    "nearby": "弘大周邊遊",
+    "directions": "路線導航",
+    "story": "品牌故事與 FAQ"
+  },
+  "booking": {
+    "title": "預約座位",
+    "date": "日期",
+    "time": "時間",
+    "partySize": "人數",
+    "name": "姓名",
+    "email": "信箱",
+    "countryCode": "國際區號",
+    "phone": "手機號碼",
+    "occasion": "用餐場景",
+    "notes": "特殊需求",
+    "submit": "前往支付訂金",
+    "availability": "查詢可預約時段",
+    "deposit": "訂金可於到店結帳時折抵。",
+    "success": "預約已確認",
+    "back": "返回預約頁",
+    "selectSlotPlaceholder": "請選擇可預約時段",
+    "loadingSlots": "正在載入可預約時段...",
+    "seatsLeft": "剩餘 {count} 個座位",
+    "needSlot": "請先選擇日期、人數並查詢可預約時段。",
+    "noSlots": "目前選擇暫無可預約時段。",
+    "checkFirst": "請選擇日期和人數後，再查詢可預約時段。",
+    "availabilityError": "暫時無法讀取可預約時段，請稍後再試。",
+    "unableToCreate": "暫時無法建立預約，請稍後再試。",
+    "notesPlaceholder": "例如甜點時間、安靜座位、行李協助、慶祝布置等",
+    "flowLabel": "預約流程",
+    "flowTitle": "無需韓國手機號碼，旅客也能輕鬆預約。",
+    "flowChoose": "選擇日期、人數，並查詢即時可預約時段。",
+    "flowDeposit": "支付 {amount} 訂金，鎖定熱門時段座位。",
+    "flowEmail": "系統會依目前語言寄送預約確認信。"
+  },
+  "admin": {
+    "login": "後台登入",
+    "password": "後台密碼",
+    "submit": "進入後台",
+    "logout": "登出"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "brandKicker": "ソウルのコンフォートダイニング",
+    "home": "ホーム",
+    "menu": "メニュー",
+    "reservation": "予約",
+    "occasions": "集まり",
+    "nearby": "弘大さんぽ",
+    "directions": "アクセス",
+    "story": "ストーリー・FAQ"
+  },
+  "booking": {
+    "title": "テーブル予約",
+    "date": "日付",
+    "time": "時間",
+    "partySize": "人数",
+    "name": "お名前",
+    "email": "メール",
+    "countryCode": "国番号",
+    "phone": "電話番号",
+    "occasion": "利用シーン",
+    "notes": "ご要望",
+    "submit": "デポジット決済へ進む",
+    "availability": "空席を確認",
+    "deposit": "デポジットはお会計時に充当されます。",
+    "success": "ご予約が確定しました",
+    "back": "予約ページへ戻る",
+    "selectSlotPlaceholder": "予約可能な時間を選択してください",
+    "loadingSlots": "空き時間を読み込み中...",
+    "seatsLeft": "残り {count} 席",
+    "needSlot": "日付・人数を選び、空き時間を確認してから時間を選択してください。",
+    "noSlots": "この条件で予約できる時間はありません。",
+    "checkFirst": "日付と人数を選んでから空き時間を確認してください。",
+    "availabilityError": "空き時間を読み込めませんでした。もう一度お試しください。",
+    "unableToCreate": "予約を作成できませんでした。もう一度お試しください。",
+    "notesPlaceholder": "デザートのタイミング、静かな席、荷物サポート、お祝い演出など",
+    "flowLabel": "予約の流れ",
+    "flowTitle": "韓国の電話番号がなくても旅行者が予約しやすい設計です。",
+    "flowChoose": "日付、人数、リアルタイムの空き時間を選びます。",
+    "flowDeposit": "{amount} のデポジットを支払い、人気時間帯の席を確保します。",
+    "flowEmail": "選択した言語で予約確認メールを受け取れます。"
+  },
+  "admin": {
+    "login": "管理者ログイン",
+    "password": "ダッシュボードパスワード",
+    "submit": "ダッシュボードを開く",
+    "logout": "ログアウト"
+  }
+}
