@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/constants";
+import { reservationSlotCapacity, type Locale } from "@/lib/constants";
 import { getSupabaseAdminClient } from "@/lib/supabase";
 import type { AvailabilityResponse, AvailabilitySlot } from "@/lib/types";
 
@@ -13,19 +13,10 @@ const baseSlots = [
   "20:00",
 ];
 
-const slotSeatCapacity = 24;
-
-function mockSlotCapacity(date: string, time: string, partySize: number) {
-  const dateValue = Number(date.replaceAll("-", ""));
-  const timeValue = Number(time.replace(":", ""));
-  const seed = (dateValue + timeValue + partySize * 13) % 9;
-  return Math.max(0, 10 - seed);
-}
-
 async function getReservedSeatsBySlot(date: string) {
   const supabase = getSupabaseAdminClient();
   if (!supabase) {
-    return null;
+    throw new Error("Supabase is not configured for legacy availability checks.");
   }
 
   const { data, error } = await supabase
@@ -37,7 +28,7 @@ async function getReservedSeatsBySlot(date: string) {
 
   if (error) {
     console.error("Unable to load reservation capacity", error);
-    return null;
+    throw new Error("Unable to load reservation capacity.");
   }
 
   return (data ?? []).reduce<Map<string, number>>((reservedSeats, row) => {
@@ -55,9 +46,10 @@ export async function getAvailability(
   const reservedSeatsBySlot = await getReservedSeatsBySlot(date);
   const slots: AvailabilitySlot[] = baseSlots
     .map((time) => {
-      const remainingCapacity = reservedSeatsBySlot
-        ? Math.max(0, slotSeatCapacity - (reservedSeatsBySlot.get(time) ?? 0))
-        : mockSlotCapacity(date, time, partySize);
+      const remainingCapacity = Math.max(
+        0,
+        reservationSlotCapacity - (reservedSeatsBySlot.get(time) ?? 0)
+      );
 
       return {
         time,

@@ -2,14 +2,15 @@ import Stripe from "stripe";
 
 import { toSmallestCurrencyUnit } from "@/lib/currency";
 import { siteUrl } from "@/lib/constants";
+import { serverEnv } from "@/lib/server-env";
 import type { ReservationRecord } from "@/lib/types";
 
 export function getStripeClient() {
-  if (!process.env.STRIPE_SECRET_KEY) {
+  if (!serverEnv.STRIPE_SECRET_KEY) {
     return null;
   }
 
-  return new Stripe(process.env.STRIPE_SECRET_KEY, {
+  return new Stripe(serverEnv.STRIPE_SECRET_KEY, {
     apiVersion: "2025-02-24.acacia",
   });
 }

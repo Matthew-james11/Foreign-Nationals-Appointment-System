@@ -26,11 +26,6 @@ export function SiteFooter({ locale }: SiteFooterProps) {
             Naver Map
           </a>
         </div>
-        <div>
-          <p className="footer-title">{copy.footerStack}</p>
-          <p>Next.js 15, next-intl, Sanity, Supabase, Stripe, Resend</p>
-          <p>{copy.footerStackDescription}</p>
-        </div>
       </div>
     </footer>
   );

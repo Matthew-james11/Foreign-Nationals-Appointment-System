@@ -1,29 +1,22 @@
 import { NextResponse } from "next/server";
 
-import { createReservation, reservationSchema } from "@/lib/reservations";
-import { createDepositCheckoutSession } from "@/lib/stripe";
+import { backendUrl } from "@/lib/backend-api";
 
 export async function POST(request: Request) {
-  try {
-    const payload = await request.json();
-    const parsed = reservationSchema.parse({
-      ...payload,
-      partySize: Number(payload.partySize),
-    });
+  const response = await fetch(backendUrl("/api/reservations"), {
+    method: "POST",
+    headers: {
+      "Content-Type": request.headers.get("content-type") ?? "application/json",
+    },
+    body: await request.text(),
+    cache: "no-store",
+  });
+  const body = await response.text();
 
-    const reservation = await createReservation(parsed);
-    const checkout = await createDepositCheckoutSession(reservation);
-
-    return NextResponse.json({
-      reservationId: reservation.reservationId,
-      checkoutUrl: checkout.checkoutUrl,
-    });
-  } catch (error) {
-    return NextResponse.json(
-      {
-        error: error instanceof Error ? error.message : "Unable to create reservation",
-      },
-      { status: 400 }
-    );
-  }
+  return new NextResponse(body, {
+    status: response.status,
+    headers: {
+      "Content-Type": response.headers.get("content-type") ?? "application/json",
+    },
+  });
 }

@@ -1,21 +1,18 @@
 import { NextResponse } from "next/server";
 
-import { defaultLocale, locales, type Locale } from "@/lib/constants";
-import { getAvailability } from "@/lib/availability";
+import { backendUrl } from "@/lib/backend-api";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const date = searchParams.get("date");
-  const partySize = Number(searchParams.get("partySize") ?? "2");
-  const localeParam = searchParams.get("locale") ?? defaultLocale;
-  const locale = locales.includes(localeParam as Locale)
-    ? (localeParam as Locale)
-    : defaultLocale;
+  const response = await fetch(backendUrl(`/api/availability?${searchParams.toString()}`), {
+    cache: "no-store",
+  });
+  const body = await response.text();
 
-  if (!date) {
-    return NextResponse.json({ error: "date is required" }, { status: 400 });
-  }
-
-  const availability = await getAvailability(date, partySize, locale);
-  return NextResponse.json(availability);
+  return new NextResponse(body, {
+    status: response.status,
+    headers: {
+      "Content-Type": response.headers.get("content-type") ?? "application/json",
+    },
+  });
 }

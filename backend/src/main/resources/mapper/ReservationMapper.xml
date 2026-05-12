@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ohmeal.reservation.mapper.ReservationMapper">
+  <resultMap id="reservationMap" type="com.ohmeal.reservation.entity.Reservation">
+    <id property="id" column="id"/>
+    <result property="reservationId" column="reservation_id"/>
+    <result property="locale" column="locale"/>
+    <result property="date" column="date"/>
+    <result property="timeSlot" column="time_slot"/>
+    <result property="partySize" column="party_size"/>
+    <result property="name" column="name"/>
+    <result property="email" column="email"/>
+    <result property="countryCode" column="country_code"/>
+    <result property="phone" column="phone"/>
+    <result property="occasionType" column="occasion_type"/>
+    <result property="notes" column="notes"/>
+    <result property="depositAmount" column="deposit_amount"/>
+    <result property="depositCurrency" column="deposit_currency"/>
+    <result property="depositStatus" column="deposit_status"/>
+    <result property="reservationStatus" column="reservation_status"/>
+    <result property="paymentIntentId" column="payment_intent_id"/>
+    <result property="stripeSessionId" column="stripe_session_id"/>
+    <result property="createdAt" column="created_at"/>
+  </resultMap>
+
+  <insert id="ensureSlotLock">
+    insert ignore into reservation_slot_lock (date, time_slot)
+    values (#{date}, #{timeSlot})
+  </insert>
+
+  <select id="lockSlot" resultType="long">
+    select id
+    from reservation_slot_lock
+    where date = #{date}
+      and time_slot = #{timeSlot}
+    for update
+  </select>
+
+  <insert id="insert" parameterType="com.ohmeal.reservation.entity.Reservation">
+    insert into reservation (
+      reservation_id, locale, date, time_slot, party_size, name, email,
+      country_code, phone, occasion_type, notes, deposit_amount,
+      deposit_currency, deposit_status, reservation_status, payment_intent_id,
+      stripe_session_id, created_at
+    ) values (
+      #{reservationId}, #{locale}, #{date}, #{timeSlot}, #{partySize}, #{name}, #{email},
+      #{countryCode}, #{phone}, #{occasionType}, #{notes}, #{depositAmount},
+      #{depositCurrency}, #{depositStatus}, #{reservationStatus}, #{paymentIntentId},
+      #{stripeSessionId}, #{createdAt}
+    )
+  </insert>
+
+  <select id="findReservedSeatsByDate" resultType="com.ohmeal.reservation.entity.SlotUsage">
+    select time_slot as timeSlot, coalesce(sum(party_size), 0) as reservedSeats
+    from reservation
+    where date = #{date}
+      and reservation_status in ('pending', 'confirmed')
+      and deposit_status in ('pending', 'paid')
+    group by time_slot
+  </select>
+
+  <select id="findByReservationId" resultMap="reservationMap">
+    select *
+    from reservation
+    where reservation_id = #{reservationId}
+    limit 1
+  </select>
+
+  <select id="findAll" resultMap="reservationMap">
+    select *
+    from reservation
+    order by date asc, time_slot asc, created_at desc
+  </select>
+
+  <update id="markPaidIfPending">
+    update reservation
+    set deposit_status = 'paid',
+        reservation_status = 'confirmed',
+        payment_intent_id = #{paymentIntentId}
+    where reservation_id = #{reservationId}
+      and deposit_status = 'pending'
+      and reservation_status = 'pending'
+  </update>
+
+  <update id="markFailedIfPending">
+    update reservation
+    set deposit_status = 'failed',
+        reservation_status = 'draft'
+    where reservation_id = #{reservationId}
+      and deposit_status = 'pending'
+      and reservation_status = 'pending'
+  </update>
+
+  <update id="updateStripeSession">
+    update reservation
+    set stripe_session_id = #{stripeSessionId}
+    where reservation_id = #{reservationId}
+  </update>
+</mapper>

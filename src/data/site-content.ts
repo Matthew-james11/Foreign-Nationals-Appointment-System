@@ -1,4 +1,4 @@
-import type { LocaleSiteContent } from "@/lib/types";
+import type { LocaleSiteContent, MenuCategory, MenuItem } from "@/lib/types";
 import type { Locale } from "@/lib/constants";
 
 const heroVideo =
@@ -991,23 +991,30 @@ export const siteContent: Record<Locale, LocaleSiteContent> = {
 function inheritLocale(locale: Exclude<Locale, "en">): LocaleSiteContent {
   const base = siteContent.en;
   const current = siteContent[locale];
+  const categoryBySlug = new Map(
+    current.menuCategories.map((category) => [category.slug, category])
+  );
+  const menuItemBySlug = new Map(
+    current.menuCategories
+      .flatMap((category) => category.items)
+      .map((item) => [item.slug, item])
+  );
+
   return {
     ...current,
-    menuCategories: base.menuCategories.map((category) => ({
-      ...category,
-      title:
-        current.menuCategories.find((item) => item.slug === category.slug)?.title ??
-        category.title,
-      description:
-        current.menuCategories.find((item) => item.slug === category.slug)?.description ??
-        category.description,
-      items: category.items.map((item) => {
-        const localizedItem = current.menuCategories
-          .flatMap((menuCategory) => menuCategory.items)
-          .find((candidate) => candidate.slug === item.slug);
-        return localizedItem ? { ...item, ...localizedItem } : item;
-      }),
-    })),
+    menuCategories: base.menuCategories.map((category) => {
+      const localizedCategory = categoryBySlug.get(category.slug);
+
+      return {
+        ...category,
+        title: localizedCategory?.title ?? category.title,
+        description: localizedCategory?.description ?? category.description,
+        items: category.items.map((item) => ({
+          ...item,
+          ...menuItemBySlug.get(item.slug),
+        })),
+      };
+    }),
     occasions:
       current.occasions.length > 0
         ? current.occasions
@@ -1023,16 +1030,36 @@ function inheritLocale(locale: Exclude<Locale, "en">): LocaleSiteContent {
   };
 }
 
+function requireArrayItem<T>(items: readonly T[], index: number, label: string): T {
+  const item = items[index];
+  if (!item) {
+    throw new Error(`Missing ${label} at index ${index}.`);
+  }
+  return item;
+}
+
+function baseMenuCategory(index: number): MenuCategory {
+  return requireArrayItem(siteContent.en.menuCategories, index, "English menu category");
+}
+
+function baseMenuItem(categoryIndex: number, itemIndex: number): MenuItem {
+  return requireArrayItem(
+    baseMenuCategory(categoryIndex).items,
+    itemIndex,
+    `English menu item for category ${categoryIndex}`
+  );
+}
+
 siteContent.ko = {
   ...inheritLocale("ko"),
   menuCategories: [
     {
-      ...siteContent.en.menuCategories[0],
+      ...baseMenuCategory(0),
       title: "시그니처 철판",
       description: "소리와 김, 그리고 시선이 한 번에 몰리는 대표 메뉴입니다.",
       items: [
         {
-          ...siteContent.en.menuCategories[0].items[0],
+          ...baseMenuItem(0, 0),
           name: "철판 치즈 돈카츠",
           description: "바삭한 돈카츠 위에 끓어오르는 치즈 소스를 얹어 뜨거운 철판에 담아냅니다.",
           signatureNote: "테이블 위에서 완성되는 대표 시즐 모먼트.",
@@ -1041,7 +1068,7 @@ siteContent.ko = {
           bestFor: ["첫 방문", "데이트", "사진이 남는 저녁"],
         },
         {
-          ...siteContent.en.menuCategories[0].items[1],
+          ...baseMenuItem(0, 1),
           name: "핫 아이언 스테이크 플레이트",
           description: "부드러운 스테이크와 구운 채소, 갈릭 버터 소스를 지글거리는 스킬렛에 담아냅니다.",
           signatureNote: "대접 식사의 중심이 되는 한 접시.",
@@ -1052,12 +1079,12 @@ siteContent.ko = {
       ],
     },
     {
-      ...siteContent.en.menuCategories[1],
+      ...baseMenuCategory(1),
       title: "컴포트 라이스",
       description: "천천히 즐기고 싶은 부드럽고 진한 한 접시입니다.",
       items: [
         {
-          ...siteContent.en.menuCategories[1].items[0],
+          ...baseMenuItem(1, 0),
           name: "트러플 머쉬룸 리소토",
           description: "버섯과 파르메산, 트러플 향으로 마무리한 크리미한 이탈리안 스타일 리소토.",
           signatureNote: "향이 부드럽게 퍼지는 포근한 메뉴.",
@@ -1066,7 +1093,7 @@ siteContent.ko = {
           bestFor: ["혼밥", "커플", "비 오는 날"],
         },
         {
-          ...siteContent.en.menuCategories[1].items[1],
+          ...baseMenuItem(1, 1),
           name: "김치 크림 도리아",
           description: "김치 크림과 모짜렐라를 더해 매콤함과 부드러움이 균형 잡힌 오븐 라이스.",
           signatureNote: "단체 손님에게도 반응 좋은 퓨전 메뉴.",
@@ -1077,12 +1104,12 @@ siteContent.ko = {
       ],
     },
     {
-      ...siteContent.en.menuCategories[2],
+      ...baseMenuCategory(2),
       title: "파스타 & 플레이트",
       description: "가볍게 세련된 균형을 원할 때 좋은 메뉴입니다.",
       items: [
         {
-          ...siteContent.en.menuCategories[2].items[0],
+          ...baseMenuItem(2, 0),
           name: "로제 크림 파스타",
           description: "훈연 베이컨과 방울토마토, 파르메산이 어우러진 부드러운 로제 파스타.",
           signatureNote: "취향이 다른 일행도 편하게 고를 수 있는 메뉴.",
@@ -1091,7 +1118,7 @@ siteContent.ko = {
           bestFor: ["단체 식사", "컴포트 푸드", "안정적인 선택"],
         },
         {
-          ...siteContent.en.menuCategories[2].items[1],
+          ...baseMenuItem(2, 1),
           name: "갈릭 씨푸드 오일 파스타",
           description: "새우와 오징어, 허브, 은은한 시트러스 향이 어우러진 가벼운 오일 파스타.",
           signatureNote: "진한 메인과 함께 곁들이기 좋은 산뜻한 밸런스.",
@@ -1102,12 +1129,12 @@ siteContent.ko = {
       ],
     },
     {
-      ...siteContent.en.menuCategories[3],
+      ...baseMenuCategory(3),
       title: "드링크 & 피니시",
       description: "대화가 조금 더 길어지는 저녁을 위한 마무리입니다.",
       items: [
         {
-          ...siteContent.en.menuCategories[3].items[0],
+          ...baseMenuItem(3, 0),
           name: "화이트 피치 에이드",
           description: "풍부한 메인 메뉴와 잘 어울리는 시원한 화이트 피치 스파클링 음료.",
           signatureNote: "은은하고 사진이 예쁜 리프레시 메뉴.",
@@ -1116,7 +1143,7 @@ siteContent.ko = {
           bestFor: ["깔끔한 페어링", "오후 데이트", "함께 나누는 주문"],
         },
         {
-          ...siteContent.en.menuCategories[3].items[1],
+          ...baseMenuItem(3, 1),
           name: "번트 치즈케이크",
           description: "바닐라 크림과 함께 즐기는 부드러운 번트 치즈케이크.",
           signatureNote: "기념일이나 청혼 예약에 어울리는 달콤한 마무리.",
@@ -1282,8 +1309,8 @@ siteContent.ja = {
     };
     return {
       ...category,
-      title: titles[index],
-      description: descriptions[index],
+      title: titles[index] ?? category.title,
+      description: descriptions[index] ?? category.description,
       items: category.items.map((item) => ({
         ...item,
         ...itemMap[item.slug],
@@ -1445,8 +1472,8 @@ siteContent["zh-cn"] = {
     };
     return {
       ...category,
-      title: titles[index],
-      description: descriptions[index],
+      title: titles[index] ?? category.title,
+      description: descriptions[index] ?? category.description,
       items: category.items.map((item) => ({
         ...item,
         ...itemMap[item.slug],
@@ -1462,13 +1489,13 @@ siteContent["zh-cn"] = {
     },
     {
       slug: "proposal-night",
-      title: "求婚与纪念日",
+      title: "求婚与 纪念日",
       description: "可备注希望更安静的位置、甜点上桌时机或惊喜安排，让氛围更自然。",
       highlights: ["甜点时机可备注", "更重视氛围的座位", "支持惊喜需求"],
     },
     {
       slug: "fan-meetup",
-      title: "线下聚会与同好见面",
+      title: "线下聚会与 同好见面",
       description: "适合交换小卡、过生日或约饭见面，是很贴合弘大氛围的暖场型餐厅。",
       highlights: ["弘大核心位置", "出站好找", "适合共享点餐"],
     },

@@ -1,3 +1,5 @@
+import { publicEnv } from "@/lib/public-env";
+
 export const locales = ["en", "zh-cn", "zh-tw", "ko", "ja"] as const;
 
 export type Locale = (typeof locales)[number];
@@ -12,8 +14,9 @@ export const localeLabels: Record<Locale, string> = {
   "zh-tw": "HK",
 };
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const siteUrl = publicEnv.NEXT_PUBLIC_SITE_URL;
 export const depositAmount = 15;
+export const reservationSlotCapacity = 24;
 export const foreignGuestServiceFeeRate = 0.1;
 export const restaurantAddress = "B1, 19, Wausan-ro 21-gil, Mapo-gu, Seoul";
 

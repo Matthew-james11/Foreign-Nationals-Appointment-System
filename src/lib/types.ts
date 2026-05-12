@@ -132,6 +132,12 @@ export type AvailabilityResponse = {
   slots: AvailabilitySlot[];
 };
 
+export type DepositQuote = {
+  amount: number;
+  currency: string;
+  exchangeRateNote: string;
+};
+
 export type ReservationPayload = {
   locale: Locale;
   date: string;

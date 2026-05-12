@@ -63,10 +63,16 @@ export function convertUsdToLocaleAmount(locale: Locale, usdAmount: number) {
 export function formatCurrencyForLocale(locale: Locale, usdAmount: number) {
   const config = currencyConfig[locale];
   const amount = convertUsdToLocaleAmount(locale, usdAmount);
+  return formatCurrencyAmountForLocale(locale, amount, config.currency);
+}
+
+export function formatCurrencyAmountForLocale(locale: Locale, amount: number, currency: string) {
+  const config = currencyConfig[locale];
+  const zeroDecimal = currency === "JPY" || currency === "KRW";
   return new Intl.NumberFormat(config.locale, {
     style: "currency",
-    currency: config.currency,
-    maximumFractionDigits: config.zeroDecimal ? 0 : 2,
+    currency,
+    maximumFractionDigits: zeroDecimal ? 0 : 2,
   }).format(amount);
 }
 

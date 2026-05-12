@@ -2,16 +2,15 @@ import type { ReservationRecord } from "@/lib/types";
 
 type ReservationsTableProps = {
   reservations: ReservationRecord[];
+  onLogout?: () => void;
 };
 
-export function ReservationsTable({ reservations }: ReservationsTableProps) {
+export function ReservationsTable({ reservations, onLogout }: ReservationsTableProps) {
   return (
     <div className="admin-panel">
-      <form action="/api/admin/logout" method="post">
-        <button type="submit" className="button-secondary">
-          Log out
-        </button>
-      </form>
+      <button type="button" className="button-secondary" onClick={onLogout}>
+        Log out
+      </button>
       <div className="table-wrap">
         <table>
           <thead>
@@ -50,7 +49,7 @@ export function ReservationsTable({ reservations }: ReservationsTableProps) {
               ))
             ) : (
               <tr>
-                <td colSpan={8}>No reservations yet. Connect Supabase and Stripe to populate this dashboard.</td>
+                <td colSpan={8}>No reservations yet. Submit a booking from the reservation page or POST to the Spring Boot API.</td>
               </tr>
             )}
           </tbody>

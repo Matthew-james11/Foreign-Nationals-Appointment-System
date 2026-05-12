@@ -24,10 +24,14 @@ export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   const content = await getSiteContent(locale as Locale);
   const copy = getUiCopy(locale as Locale);
+  const heroCard = content.highlights[0] ?? {
+    title: content.settings.siteName,
+    description: content.settings.ogDescription,
+  };
 
   return (
     <>
-      <Hero content={content.hero} card={content.highlights[0]} cardEyebrow={copy.heroCardEyebrow} />
+      <Hero content={content.hero} card={heroCard} cardEyebrow={copy.heroCardEyebrow} />
       <section className="page-shell">
         <div className="shell stack-lg">
           <div className="feature-grid">

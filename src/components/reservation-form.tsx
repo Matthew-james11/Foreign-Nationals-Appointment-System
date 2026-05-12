@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { backendUrl, unwrapApiResult, type ApiResult } from "@/lib/backend-api";
 import { depositAmount, type Locale } from "@/lib/constants";
-import { formatCurrencyForLocale, getExchangeRateNote } from "@/lib/currency";
-import type { AvailabilityResponse } from "@/lib/types";
+import { formatCurrencyAmountForLocale, formatCurrencyForLocale, getExchangeRateNote } from "@/lib/currency";
+import type { AvailabilityResponse, DepositQuote } from "@/lib/types";
 
 const occasionOptions = [
   {
@@ -154,6 +155,7 @@ export function ReservationForm({ policy }: ReservationFormProps) {
   const [status, setStatus] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [availabilityLoading, setAvailabilityLoading] = useState(false);
+  const [depositQuote, setDepositQuote] = useState<DepositQuote | null>(null);
 
   const canCheck = useMemo(() => Boolean(values.date && values.partySize), [values.date, values.partySize]);
   const canSubmit = useMemo(
@@ -169,6 +171,10 @@ export function ReservationForm({ policy }: ReservationFormProps) {
       ),
     [values]
   );
+  const depositText = depositQuote
+    ? formatCurrencyAmountForLocale(locale as Locale, depositQuote.amount, depositQuote.currency)
+    : formatCurrencyForLocale(locale as Locale, depositAmount);
+  const exchangeRateNote = depositQuote?.exchangeRateNote ?? getExchangeRateNote(locale as Locale);
 
   function resetSelectedSlot() {
     setAvailability(null);
@@ -178,14 +184,23 @@ export function ReservationForm({ policy }: ReservationFormProps) {
 
   async function loadAvailability(signal?: AbortSignal) {
     const response = await fetch(
-      `/api/availability?date=${values.date}&partySize=${values.partySize}&locale=${locale}`,
+      backendUrl(`/api/availability?date=${values.date}&partySize=${values.partySize}&locale=${locale}`),
       { signal }
     );
     if (!response.ok) {
       throw new Error("Unable to load availability");
     }
 
-    return (await response.json()) as AvailabilityResponse;
+    return unwrapApiResult((await response.json()) as ApiResult<AvailabilityResponse>);
+  }
+
+  async function loadDepositQuote(signal?: AbortSignal) {
+    const response = await fetch(backendUrl(`/api/pricing/deposit?locale=${locale}`), { signal });
+    if (!response.ok) {
+      throw new Error("Unable to load deposit quote");
+    }
+
+    return unwrapApiResult((await response.json()) as ApiResult<DepositQuote>);
   }
 
   async function handleAvailability() {
@@ -207,6 +222,20 @@ export function ReservationForm({ policy }: ReservationFormProps) {
       setAvailabilityLoading(false);
     }
   }
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    loadDepositQuote(controller.signal)
+      .then(setDepositQuote)
+      .catch((error: Error) => {
+        if (error.name !== "AbortError") {
+          setDepositQuote(null);
+        }
+      });
+
+    return () => controller.abort();
+  }, [locale]);
 
   useEffect(() => {
     if (!canCheck) {
@@ -248,7 +277,7 @@ export function ReservationForm({ policy }: ReservationFormProps) {
     setLoading(true);
     setStatus("");
     try {
-      const response = await fetch("/api/reservations", {
+      const response = await fetch(backendUrl("/api/reservations"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -260,13 +289,13 @@ export function ReservationForm({ policy }: ReservationFormProps) {
         }),
       });
 
-      const data = (await response.json()) as { checkoutUrl?: string; error?: string };
-      if (!response.ok || !data.checkoutUrl) {
-        setStatus(data.error ?? t("booking.unableToCreate"));
+      const result = (await response.json()) as ApiResult<{ checkoutUrl?: string }>;
+      if (!response.ok || result.code !== 1 || !result.data?.checkoutUrl) {
+        setStatus(result.msg ?? t("booking.unableToCreate"));
         return;
       }
 
-      window.location.assign(data.checkoutUrl);
+      window.location.assign(result.data.checkoutUrl);
     } finally {
       setLoading(false);
     }
@@ -409,9 +438,9 @@ export function ReservationForm({ policy }: ReservationFormProps) {
           />
         </label>
         <p className="muted">
-          {t("booking.deposit")} {formatCurrencyForLocale(locale as Locale, depositAmount)}. {policy}
+          {t("booking.deposit")} {depositText}. {policy}
         </p>
-        <p className="muted">{getExchangeRateNote(locale as Locale)}</p>
+        <p className="muted">{exchangeRateNote}</p>
         {canCheck && !values.timeSlot ? <p className="form-hint">{t("booking.needSlot")}</p> : null}
         {status ? <p className="status-text">{status}</p> : null}
         <button type="submit" className="button-primary" disabled={loading || !canSubmit}>
@@ -423,7 +452,7 @@ export function ReservationForm({ policy }: ReservationFormProps) {
         <h3>{t("booking.flowTitle")}</h3>
         <ul className="bullet-list">
           <li>{t("booking.flowChoose")}</li>
-          <li>{t("booking.flowDeposit", { amount: formatCurrencyForLocale(locale as Locale, depositAmount) })}</li>
+          <li>{t("booking.flowDeposit", { amount: depositText })}</li>
           <li>{t("booking.flowEmail")}</li>
         </ul>
       </aside>

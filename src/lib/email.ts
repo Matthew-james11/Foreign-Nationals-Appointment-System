@@ -1,19 +1,20 @@
 import { Resend } from "resend";
 
 import { restaurantAddress } from "@/lib/constants";
+import { serverEnv } from "@/lib/server-env";
 import { formatReservationDate, formatTimeRange } from "@/lib/utils";
 import type { ReservationRecord } from "@/lib/types";
 
 function getEmailClient() {
-  if (!process.env.RESEND_API_KEY) {
+  if (!serverEnv.RESEND_API_KEY) {
     return null;
   }
-  return new Resend(process.env.RESEND_API_KEY);
+  return new Resend(serverEnv.RESEND_API_KEY);
 }
 
 export async function sendReservationConfirmationEmail(reservation: ReservationRecord) {
   const resend = getEmailClient();
-  if (!resend || !process.env.RESEND_FROM_EMAIL) {
+  if (!resend || !serverEnv.RESEND_FROM_EMAIL) {
     console.warn("Reservation confirmation email skipped: Resend is not configured.");
     return false;
   }
@@ -23,7 +24,7 @@ export async function sendReservationConfirmationEmail(reservation: ReservationR
 
   try {
     const result = await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL,
+      from: serverEnv.RESEND_FROM_EMAIL,
       to: reservation.email,
       subject: `Oh!MeaL Hongdae reservation confirmed - ${dateText}`,
       html: `

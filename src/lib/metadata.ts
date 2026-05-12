@@ -9,7 +9,11 @@ export function buildMetadata(
   key: keyof LocaleSiteContent["seo"],
   path: string
 ): Metadata {
-  const entry = content.seo[key];
+  const entry = content.seo[key] ?? content.seo.home ?? {
+    title: content.settings.metaTitle,
+    description: content.settings.metaDescription,
+    keywords: [],
+  };
   const languageAlternates = Object.fromEntries(
     locales.map((entryLocale) => [entryLocale, `${siteUrl}/${entryLocale}${path}`])
   );

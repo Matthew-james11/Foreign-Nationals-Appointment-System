@@ -3,15 +3,17 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { serverEnv } from "@/lib/server-env";
+
 const cookieName = "ohmeal-admin";
 export const adminSessionMaxAgeSeconds = 60 * 60 * 8;
 
 function getAdminPassword() {
-  return process.env.ADMIN_DASHBOARD_PASSWORD ?? "ohmeal-admin";
+  return serverEnv.ADMIN_DASHBOARD_PASSWORD;
 }
 
 function getSessionSecret() {
-  return process.env.ADMIN_SESSION_SECRET ?? getAdminPassword();
+  return serverEnv.ADMIN_SESSION_SECRET;
 }
 
 function safeEqual(left: string, right: string) {
@@ -44,7 +46,7 @@ function verifyAdminSessionToken(token: string | undefined) {
 }
 
 export async function createAdminSession(password: string) {
-  const expected = process.env.ADMIN_DASHBOARD_PASSWORD ?? "ohmeal-admin";
+  const expected = getAdminPassword();
   if (!safeEqual(password, expected)) {
     return null;
   }

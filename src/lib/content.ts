@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { groq } from "next-sanity";
 
 import type { Locale } from "@/lib/constants";
@@ -31,11 +32,13 @@ const siteQuery = groq`*[_type == "siteSettings" && locale == $locale][0]{
   seo
 }`;
 
-export const getSiteContent = cache(async (locale: Locale): Promise<LocaleSiteContent> => {
+const getCachedSiteContent = unstable_cache(async (locale: Locale): Promise<LocaleSiteContent> => {
   const sanityData = await sanityFetch<LocaleSiteContent>({
     query: siteQuery,
     params: { locale },
   });
 
   return sanityData ?? siteContent[locale] ?? siteContent[defaultLocale];
-});
+}, ["site-content"], { revalidate: 3600 });
+
+export const getSiteContent = cache(getCachedSiteContent);
