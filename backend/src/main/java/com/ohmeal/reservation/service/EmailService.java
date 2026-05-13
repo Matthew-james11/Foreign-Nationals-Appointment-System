@@ -1,7 +1,7 @@
 package com.ohmeal.reservation.service;
 
 import com.ohmeal.reservation.config.OhmealProperties;
-import com.ohmeal.reservation.entity.Reservation;
+import com.ohmeal.reservation.model.entity.Reservation;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;

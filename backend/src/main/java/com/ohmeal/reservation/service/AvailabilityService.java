@@ -1,10 +1,10 @@
 package com.ohmeal.reservation.service;
 
 import com.ohmeal.reservation.config.OhmealProperties;
-import com.ohmeal.reservation.entity.SlotUsage;
-import com.ohmeal.reservation.mapper.ReservationMapper;
-import com.ohmeal.reservation.vo.AvailabilitySlotVO;
-import com.ohmeal.reservation.vo.AvailabilityVO;
+import com.ohmeal.reservation.model.entity.SlotUsage;
+import com.ohmeal.reservation.repository.ReservationMapper;
+import com.ohmeal.reservation.model.vo.AvailabilitySlotVO;
+import com.ohmeal.reservation.model.vo.AvailabilityVO;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.List;

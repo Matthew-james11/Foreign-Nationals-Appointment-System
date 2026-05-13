@@ -1,6 +1,6 @@
 package com.ohmeal.reservation.service;
 
-import com.ohmeal.reservation.entity.Reservation;
+import com.ohmeal.reservation.model.entity.Reservation;
 import com.stripe.model.Event;
 import com.stripe.model.StripeObject;
 import com.stripe.model.checkout.Session;

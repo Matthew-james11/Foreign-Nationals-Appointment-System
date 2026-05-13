@@ -29,7 +29,7 @@ spring:
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: com.ohmeal.reservation.entity
+  type-aliases-package: com.ohmeal.reservation.model.entity
   configuration:
     map-underscore-to-camel-case: true
 

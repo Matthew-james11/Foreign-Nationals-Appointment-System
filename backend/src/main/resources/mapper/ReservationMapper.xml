@@ -2,8 +2,8 @@
 <!DOCTYPE mapper
   PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.ohmeal.reservation.mapper.ReservationMapper">
-  <resultMap id="reservationMap" type="com.ohmeal.reservation.entity.Reservation">
+<mapper namespace="com.ohmeal.reservation.repository.ReservationMapper">
+  <resultMap id="reservationMap" type="com.ohmeal.reservation.model.entity.Reservation">
     <id property="id" column="id"/>
     <result property="reservationId" column="reservation_id"/>
     <result property="locale" column="locale"/>
@@ -25,6 +25,31 @@
     <result property="createdAt" column="created_at"/>
   </resultMap>
 
+  <sql id="orderFilters">
+    <where>
+      <if test="reservationStatus != null and reservationStatus != ''">
+        and reservation_status = #{reservationStatus}
+      </if>
+      <if test="depositStatus != null and depositStatus != ''">
+        and deposit_status = #{depositStatus}
+      </if>
+      <if test="dateFrom != null">
+        and date &gt;= #{dateFrom}
+      </if>
+      <if test="dateTo != null">
+        and date &lt;= #{dateTo}
+      </if>
+      <if test="keyword != null and keyword != ''">
+        and (
+          lower(reservation_id) like concat('%', lower(#{keyword}), '%')
+          or lower(name) like concat('%', lower(#{keyword}), '%')
+          or lower(email) like concat('%', lower(#{keyword}), '%')
+          or lower(phone) like concat('%', lower(#{keyword}), '%')
+        )
+      </if>
+    </where>
+  </sql>
+
   <insert id="ensureSlotLock">
     insert ignore into reservation_slot_lock (date, time_slot)
     values (#{date}, #{timeSlot})
@@ -38,7 +63,7 @@
     for update
   </select>
 
-  <insert id="insert" parameterType="com.ohmeal.reservation.entity.Reservation">
+  <insert id="insert" parameterType="com.ohmeal.reservation.model.entity.Reservation">
     insert into reservation (
       reservation_id, locale, date, time_slot, party_size, name, email,
       country_code, phone, occasion_type, notes, deposit_amount,
@@ -52,7 +77,7 @@
     )
   </insert>
 
-  <select id="findReservedSeatsByDate" resultType="com.ohmeal.reservation.entity.SlotUsage">
+  <select id="findReservedSeatsByDate" resultType="com.ohmeal.reservation.model.entity.SlotUsage">
     select time_slot as timeSlot, coalesce(sum(party_size), 0) as reservedSeats
     from reservation
     where date = #{date}
@@ -74,6 +99,34 @@
     order by date asc, time_slot asc, created_at desc
   </select>
 
+  <select id="findOrders" resultMap="reservationMap">
+    select *
+    from reservation
+    <include refid="orderFilters"/>
+    order by date asc, time_slot asc, created_at desc
+    limit #{limit} offset #{offset}
+  </select>
+
+  <select id="countOrders" resultType="long">
+    select count(*)
+    from reservation
+    <include refid="orderFilters"/>
+  </select>
+
+  <select id="getOrderStats" resultType="com.ohmeal.reservation.model.entity.ReservationOrderStats">
+    select
+      count(*) as totalOrders,
+      coalesce(sum(case when reservation_status = 'pending' then 1 else 0 end), 0) as pendingOrders,
+      coalesce(sum(case when reservation_status = 'confirmed' then 1 else 0 end), 0) as confirmedOrders,
+      coalesce(sum(case when reservation_status = 'cancelled' then 1 else 0 end), 0) as cancelledOrders,
+      coalesce(sum(case when reservation_status = 'completed' then 1 else 0 end), 0) as completedOrders,
+      coalesce(sum(case when deposit_status = 'paid' then 1 else 0 end), 0) as paidDeposits,
+      coalesce(sum(case when deposit_status = 'pending' then 1 else 0 end), 0) as pendingDeposits,
+      coalesce(sum(case when date = #{today} then 1 else 0 end), 0) as todayOrders,
+      coalesce(sum(case when date &gt;= #{today} and reservation_status in ('pending', 'confirmed') then 1 else 0 end), 0) as upcomingOrders
+    from reservation
+  </select>
+
   <update id="markPaidIfPending">
     update reservation
     set deposit_status = 'paid',
@@ -91,6 +144,16 @@
     where reservation_id = #{reservationId}
       and deposit_status = 'pending'
       and reservation_status = 'pending'
+  </update>
+
+  <update id="updateReservationStatus">
+    update reservation
+    set reservation_status = #{toStatus}
+    where reservation_id = #{reservationId}
+      and reservation_status in
+      <foreach collection="fromStatuses" item="status" open="(" separator="," close=")">
+        #{status}
+      </foreach>
   </update>
 
   <update id="updateStripeSession">

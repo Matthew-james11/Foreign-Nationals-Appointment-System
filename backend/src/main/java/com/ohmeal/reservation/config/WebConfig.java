@@ -1,5 +1,7 @@
 package com.ohmeal.reservation.config;
 
+import com.ohmeal.reservation.middleware.AdminAuthInterceptor;
+import com.ohmeal.reservation.middleware.ReservationRateLimitInterceptor;
 import java.util.List;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;

@@ -1,7 +1,7 @@
 package com.ohmeal.reservation.service;
 
 import com.ohmeal.reservation.config.OhmealProperties;
-import com.ohmeal.reservation.vo.DepositQuoteVO;
+import com.ohmeal.reservation.model.vo.DepositQuoteVO;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Map;

@@ -4,9 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 import com.ohmeal.reservation.config.OhmealProperties;
-import com.ohmeal.reservation.entity.SlotUsage;
-import com.ohmeal.reservation.mapper.ReservationMapper;
-import com.ohmeal.reservation.vo.AvailabilityVO;
+import com.ohmeal.reservation.model.entity.SlotUsage;
+import com.ohmeal.reservation.repository.ReservationMapper;
+import com.ohmeal.reservation.model.vo.AvailabilityVO;
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;

@@ -1,7 +1,7 @@
 package com.ohmeal.reservation.service;
 
 import com.ohmeal.reservation.config.OhmealProperties;
-import com.ohmeal.reservation.entity.Reservation;
+import com.ohmeal.reservation.model.entity.Reservation;
 import com.stripe.Stripe;
 import com.stripe.exception.SignatureVerificationException;
 import com.stripe.exception.StripeException;

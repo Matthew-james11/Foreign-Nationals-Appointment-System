@@ -1,9 +1,9 @@
 package com.ohmeal.reservation.service;
 
-import com.ohmeal.reservation.common.BusinessException;
+import com.ohmeal.reservation.common.exception.BusinessException;
 import com.ohmeal.reservation.config.OhmealProperties;
 import com.ohmeal.reservation.dto.AdminLoginDTO;
-import com.ohmeal.reservation.vo.LoginVO;
+import com.ohmeal.reservation.model.vo.LoginVO;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import org.springframework.stereotype.Service;

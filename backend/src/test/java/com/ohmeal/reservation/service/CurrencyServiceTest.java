@@ -3,7 +3,7 @@ package com.ohmeal.reservation.service;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.ohmeal.reservation.config.OhmealProperties;
-import com.ohmeal.reservation.vo.DepositQuoteVO;
+import com.ohmeal.reservation.model.vo.DepositQuoteVO;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
